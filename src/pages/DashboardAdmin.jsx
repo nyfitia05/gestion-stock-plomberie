@@ -182,7 +182,6 @@ export default function DashboardAdmin({ onLogout }) {
 
   async function ajouterPlombier() {
     if (!newPlombier.nom) return alert('Nom requis');
-    if (!newPlombier.motDePasse) return alert('Mot de passe requis.');
     setSaving(true);
     await addDoc(collection(db, 'plombiers'), { ...newPlombier });
     setNewPlombier({ nom: '', role: 'plombier', motDePasse: '' });
@@ -536,7 +535,7 @@ export default function DashboardAdmin({ onLogout }) {
         <p style={{ fontSize: '11px', fontWeight: '600', color: MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', margin: '0 0 10px' }}>Ajouter un membre</p>
         <div style={baseStyles.formGrid}>
           <input style={baseStyles.input} placeholder="Nom complet *" value={newPlombier.nom} onChange={e => setNewPlombier({ ...newPlombier, nom: e.target.value })} />
-          <input style={baseStyles.input} type="password" placeholder="Mot de passe *" value={newPlombier.motDePasse} onChange={e => setNewPlombier({ ...newPlombier, motDePasse: e.target.value })} />
+          <input style={baseStyles.input} type="password" placeholder="Mot de passe (facultatif)" value={newPlombier.motDePasse} onChange={e => setNewPlombier({ ...newPlombier, motDePasse: e.target.value })} />
           <select style={baseStyles.select} value={newPlombier.role} onChange={e => setNewPlombier({ ...newPlombier, role: e.target.value })}>
             <option value="plombier">Plombier</option>
             <option value="admin">Admin</option>
